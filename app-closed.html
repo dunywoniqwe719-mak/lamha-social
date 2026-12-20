@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التطبيق مغلق حاليًا</title>
+<meta name="claude:search" content="شاشة إغلاق كاملة للتطبيق بخلفية حمراء وخط أبيض، تعرض رسالة أن التطبيق مغلق حاليًا ويرجى المحاولة لاحقًا. تشبه شاشة الصيانة.">
+<style>
+:root {
+  --bg: #d32f2f;
+  --text: #ffffff;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #d32f2f; --text: #ffffff; }
+}
+:root[data-theme="dark"] { --bg: #d32f2f; --text: #ffffff; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.lock { font-size: 4rem; display: block; margin-bottom: 16px; }
+h1 { font-size: 1.8rem; margin: 0 0 12px; }
+p { font-size: 1.1rem; line-height: 1.8; margin: 0; }
+</style>
+</head>
+<body>
+  <main role="alert">
+    <span class="lock">🔒</span>
+    <h1>التطبيق مغلق حاليًا</h1>
+    <p>نعتذر عن الإزعاج، الرجاء المحاولة لاحقًا.</p>
+  </main>
+</body>
+</html>
