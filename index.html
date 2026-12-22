@@ -1,91 +1,12 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>استكشف عالمنا المذهل</title>
-<meta name="claude:search" content="نموذج تطبيق تواصل اجتماعي بالعربية: تسجيل دخول، منشورات، رسائل، إشعارات، ملف شخصي ونشر.">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#FDFCCC;--ink:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
-main{max-width:640px;margin:auto;padding:12px}
-h1{font-size:clamp(2.2rem,10vw,3.6rem);font-weight:900;text-align:center;line-height:1.4}
-input,textarea,button{font:inherit;color:#000;border:2px solid #000;border-radius:8px;padding:8px 12px;background:#fff}
-input,textarea{width:100%;margin:5px 0}button{cursor:pointer;background:var(--bg);font-weight:700}
-.full{width:100%;margin-top:8px}.on{background:#000;color:var(--bg)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;border-bottom:2px solid #000;z-index:5}
-nav button{flex:1;border:0;border-radius:0;padding:8px 0;font-size:.75rem}
-.post{margin:0 -12px 18px;border-block:2px solid #000;padding:8px 0}.post>*{margin-inline:12px}
-.post img,.post video{display:block;width:100%;margin:6px 0;max-height:70vh;object-fit:cover}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.card{border-bottom:1px solid #000;padding:10px 0}
-#prof{display:flex;gap:10px;min-height:85vh}
-#banner{width:56px;flex:none;border:2px solid #000;background:repeating-linear-gradient(135deg,#f2b705 0 18px,#000 18px 22px,#fff 22px 40px)}
-#pc{flex:1;min-width:0;display:flex;flex-direction:column}
-#strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-#strip .post{flex:0 0 85%;margin:0;border:2px solid #000;scroll-snap-align:start}
-#uid{display:flex;justify-content:space-between;direction:ltr;font-size:2rem;font-weight:900;margin-top:auto}
-#stars{font-size:2.4rem;color:#b8bcc2;text-shadow:0 0 1px #000}#stars b{color:#e0a800}
-#avatar{width:110px;height:110px;border:3px solid #000;background:#fff;display:grid;place-items:center;font-size:3rem}
-#people{direction:ltr;display:flex;gap:10px}
-#people button{width:56px;height:56px;border-radius:50%;padding:0;position:relative}
-#chat p{border:2px solid #000;border-radius:10px;padding:6px 10px;width:fit-content;max-width:80%;background:#fff}
-video#cam{width:100%}
-</style></head><body>
-<main id="auth">
-<h1>استكشف عالمنا المذهل</h1>
-<div id="login"><input id="em" type="email" placeholder="البريد الإلكتروني" dir="auto"><input id="pw" type="password" placeholder="كلمة المرور"><input id="pw2" type="password" placeholder="تأكيد كلمة المرور">
-<button class="full on" id="go">تسجيل الدخول</button><button class="full" id="forgot">هل نسيت كلمة المرور؟</button></div>
-<div id="verify" hidden><p id="vmsg"></p><input id="code" inputmode="numeric" placeholder="رمز التحقق"><input id="npw" type="password" placeholder="كلمة المرور الجديدة" hidden><button class="full on" id="check">تحقّق</button></div>
-<p id="err" role="alert"></p></main>
-
-<div id="app" hidden>
-<nav></nav><main>
-<section id="home"></section>
-<section id="search" hidden><input id="q" placeholder="ابحث عن منشورات أو مستخدمين"><div id="res"></div></section>
-<section id="msg" hidden><div id="people"></div><h3 id="who">اختر مستخدماً</h3><div id="chat"></div><div class="row" id="send" hidden><input id="text" placeholder="اكتب رسالة" style="flex:1"><button id="sb">إرسال</button></div></section>
-<section id="notes" hidden><div class="card">تحديث جديد: أصبح بإمكانك تحميل المنشورات.</div><div class="card">رسالة جديدة من سارة.</div></section>
-<section id="me" hidden><div id="prof"><div id="banner" role="img" aria-label="بانر"></div><div id="pc">
-<h3>منشوراتي</h3><div id="strip"></div>
-<div id="uid"></div><div id="stars" aria-label="نجمة مفتوحة من خمس"><b>★</b>★★★★</div>
-<p>🔒 تُفتح النجوم كلما أصبحت صفحتك رائجة</p>
-<div class="row"><strong id="name" style="font-size:1.4rem">أحمد</strong><div id="avatar">👤</div></div>
-<button class="full" id="pm">مراسلة المستخدم</button></div></div></section>
-<section id="pub" hidden><h3>نشر صورة أو فيديو</h3><input id="file" type="file" accept="image/*,video/*"><input id="title" maxlength="25" placeholder="العنوان (25 حرفاً)"><textarea id="desc" maxlength="100" rows="3" placeholder="الوصف (100 حرف)"></textarea>
-<button class="full on" id="post">نشر</button><button class="full" id="live">🔴 بث فيديو مباشر</button><video id="cam" autoplay muted playsinline hidden></video><p id="pmsg" role="status"></p></section>
-</main></div>
-<script>
-const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-let dl=null;window.claude?.use("downloads").then(d=>{dl=d;render()});
-function art(a,b,icon){const c=el('canvas');c.width=800;c.height=500;const g=c.getContext('2d');g.fillStyle=a;g.fillRect(0,0,800,500);g.fillStyle=b;g.beginPath();g.moveTo(0,500);g.lineTo(300,200);g.lineTo(500,400);g.lineTo(650,260);g.lineTo(800,500);g.fill();g.font='90px sans-serif';g.fillText(icon,90,130);return c.toDataURL()}
-const posts=[{u:'سارة',t:'غروب الجبل',d:'رحلة لا تُنسى',src:art('#ffb347','#3d2b56','☀️')},{u:'أحمد',t:'صباح هادئ',d:'أول منشور لي',src:art('#8ecae6','#23633f','⛅')},{u:'أحمد',t:'ليلة صافية',d:'تحت النجوم',src:art('#1d2a57','#000','🌙')}];
-function card(p){const a=el('article',null,'post');a.append(el('strong',p.u));const m=el(p.video?'video':'img');m.src=p.src;m.alt=p.t;if(p.video)m.controls=true;a.append(m,el('h3',p.t),el('div',p.d));
-const r=el('div',null,'row'),like=el('button'),com=el('button'),box=el('div');p.likes??=0;p.c??=[];
-const up=()=>{like.textContent=(p.liked?'❤️ ':'🤍 ')+p.likes;com.textContent='💬 تعليقات '+p.c.length};
-like.onclick=()=>{p.liked=!p.liked;p.likes+=p.liked?1:-1;up()};com.onclick=()=>box.hidden=!box.hidden;
-box.hidden=true;const list=el('div'),i=el('input');i.placeholder='اكتب تعليقاً ثم اضغط Enter';p.c.forEach(x=>list.append(el('p',x)));
-i.onkeydown=e=>{if(e.key=='Enter'&&i.value.trim()){p.c.push(i.value);list.append(el('p',i.value));i.value='';up()}};box.append(list,i);r.append(like,com);
-if(dl){const d=el('button','⬇️ تحميل');d.onclick=async()=>{try{const data=p.file||await(await new Promise(res=>{const im=new Image;im.onload=()=>{const c=el('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>res(new Response(b)))};im.src=p.src})).blob();await dl.save({filename:p.file?p.file.name:'post.png',data})}catch(e){}};r.append(d)}
-up();a.append(r,box);return a}
-function render(){$('#home').replaceChildren(...posts.map(card));$('#strip').replaceChildren(...posts.filter(p=>p.u=='أحمد').map(card));find()}
-function find(){const q=$('#q').value.trim();const r=$('#res');r.replaceChildren();if(!q)return;['سارة','أحمد','ليلى'].filter(n=>n.includes(q)).forEach(n=>r.append(el('div','👤 '+n,'card')));posts.filter(p=>(p.t+p.d).includes(q)).forEach(p=>r.append(card(p)));if(!r.children.length)r.append(el('p','لا توجد نتائج. جرّب كلمة أخرى.'))}
-$('#q').oninput=find;
-const tabs=[['home','🏠','الرئيسية'],['search','🔍','البحث'],['msg','✉️','الرسائل'],['notes','🔔','الإشعارات'],['me','👤','ملفي'],['pub','➕','نشر']];
-let stream;function show(id){tabs.forEach(t=>$('#'+t[0]).hidden=t[0]!=id);[...$('nav').children].forEach((b,i)=>b.className=tabs[i][0]==id?'on':'');if(id!='pub')stop();scrollTo(0,0)}
-tabs.forEach(t=>{const b=el('button',t[1]+' '+t[2]);b.onclick=()=>show(t[0]);$('nav').append(b)});
-const chats={'سارة':[1,['مرحباً 👋']],'ليلى':[0,[]],'عمر':[1,[]]};let cur;
-function open_(n){cur=n;$('#who').textContent=n+(chats[n][0]?' 🟢 متصل':' ⚪ غير متصل');$('#chat').replaceChildren(...chats[n][1].map(x=>el('p',x)));$('#send').hidden=false}
-for(const n in chats){const b=el('button',n);b.title=chats[n][0]?'متصل':'غير متصل';b.append(el('span',chats[n][0]?'🟢':'⚪'));b.lastChild.style.cssText='position:absolute;bottom:-6px;right:-4px;font-size:.7rem';b.onclick=()=>open_(n);$('#people').append(b)}
-$('#sb').onclick=()=>{const v=$('#text').value.trim();if(v){chats[cur][1].push(v);$('#text').value='';open_(cur)}};
-$('#pm').onclick=()=>{show('msg');open_('سارة')};
-[...'482915370'].forEach(d=>$('#uid').append(el('span',d)));
-$('#post').onclick=()=>{const f=$('#file').files[0],t=$('#title').value.trim();if(!f||!t){$('#pmsg').textContent='اختر ملفاً واكتب العنوان.';return}posts.unshift({u:'أحمد',t,d:$('#desc').value,file:f,src:URL.createObjectURL(f),video:f.type.startsWith('video')});$('#file').value=$('#title').value=$('#desc').value=$('#pmsg').textContent='';render();show('home')};
-function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('#cam').hidden=true;$('#live').textContent='🔴 بث فيديو مباشر'}
-$('#live').onclick=async()=>{if(stream)return stop();try{stream=await navigator.mediaDevices.getUserMedia({video:true});$('#cam').srcObject=stream;$('#cam').hidden=false;$('#live').textContent='إيقاف البث';$('#pmsg').textContent='معاينة تجريبية: لا يشاهدها أحد غيرك.'}catch(e){$('#pmsg').textContent='تعذّر تشغيل الكاميرا. اسمح بها أو جرّب من متصفح آخر.'}};
-let code,reset;const err=t=>$('#err').textContent=t,okMail=()=>/^\S+@\S+\.\S+$/.test($('#em').value);
-function verify(r){reset=r;code=String(Math.floor(1000+Math.random()*9000));$('#login').hidden=true;$('#verify').hidden=false;$('#npw').hidden=!r;$('#vmsg').textContent='نسخة تجريبية: لا يُرسل بريد فعلي. رمزك هو '+code;err('')}
-$('#go').onclick=()=>{if(!okMail())return err('اكتب بريداً إلكترونياً صحيحاً.');if($('#pw').value.length<6)return err('كلمة المرور 6 أحرف على الأقل.');if($('#pw').value!==$('#pw2').value)return err('كلمتا المرور غير متطابقتين.');verify(false)};
-$('#forgot').onclick=()=>okMail()?verify(true):err('اكتب بريدك أولاً ثم اضغط «نسيت كلمة المرور».');
-$('#check').onclick=()=>{if($('#code').value!==code)return err('الرمز غير صحيح.');$('#code').value='';if(reset){if($('#npw').value.length<6)return err('كلمة المرور الجديدة 6 أحرف على الأقل.');$('#verify').hidden=true;$('#login').hidden=false;$('#pw').value=$('#pw2').value='';return err('تم تغيير كلمة المرور (تجريبياً). سجّل الدخول.')}$('#auth').hidden=true;$('#app').hidden=false;show('home')};
-render();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanwer</title>
+<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:red;color:white;font-family:Arial,sans-serif;font-size:24px;text-align:center}</style>
+</head>
+<body>
+يتم تغيير نموذج التطبيق إلى تطبيق مراسلة
+</body>
+</html>
